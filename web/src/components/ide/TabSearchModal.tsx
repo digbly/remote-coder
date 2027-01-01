@@ -15,7 +15,6 @@ interface TabSearchModalProps {
 
 function tabSubtitle(tab: WorkspaceTab): string | undefined {
   if (tab.kind === 'editor') return tab.filePath
-  if (tab.kind === 'vscode') return tab.worktree
   return tab.worktree ?? tab.agentLabel
 }
 

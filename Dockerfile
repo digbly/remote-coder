@@ -27,8 +27,6 @@ RUN apt-get update \
         nginx \
     && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSL https://code-server.dev/install.sh | sh
-
 # agent-browser drives a real Chrome (For Testing) for the live browser tab.
 # Chrome is downloaded into the runtime user's home so the server can launch it.
 RUN curl -fsSL https://deb.nodesource.com/setup_24.x | bash - \
@@ -42,7 +40,6 @@ RUN useradd --create-home --shell /bin/bash remote-coder \
         /app/database \
         /app/storage/logs \
         /home/remote-coder/projects \
-        /home/remote-coder/.remote-coder/vscode/cache \
         /tmp/nginx/client_body \
         /tmp/nginx/proxy \
         /tmp/nginx/fastcgi \

@@ -59,11 +59,6 @@ const ERROR_CODE_KEYS = {
   AI_CHANGE_PROPOSAL_NOT_FOUND: 'apiErrors.aiChangeProposalNotFound',
   AI_CHANGE_PROPOSAL_NOT_PENDING: 'apiErrors.aiChangeProposalNotPending',
   AI_CHANGE_PROPOSAL_STALE: 'apiErrors.aiChangeProposalStale',
-  VSCODE_DISABLED: 'apiErrors.vscodeDisabled',
-  VSCODE_WORKTREE_NOT_FOUND: 'apiErrors.vscodeWorktreeNotFound',
-  VSCODE_START_FAILED: 'apiErrors.vscodeStartFailed',
-  VSCODE_PROXY_FAILED: 'apiErrors.vscodeProxyFailed',
-  VSCODE_FORBIDDEN: 'apiErrors.vscodeForbidden',
   BROWSER_DISABLED: 'apiErrors.browserDisabled',
   BROWSER_START_FAILED: 'apiErrors.browserStartFailed',
   BROWSER_PROXY_FAILED: 'apiErrors.browserProxyFailed',
@@ -1146,10 +1141,6 @@ export function projectTerminalUrl(
   const search = params.toString()
   const query = search ? `?${search}` : ''
   return `${protocol}//${window.location.host}${API_PREFIX}/projects/${projectId}/terminal/${encodeURIComponent(terminalId)}${query}`
-}
-
-export function vscodeUrl(projectId: number, worktree: string): string {
-  return `${API_PREFIX}/projects/${projectId}/vscode/${encodeURIComponent(worktree)}/`
 }
 
 export function browserStreamUrl(projectId: number, sessionId: string): string {

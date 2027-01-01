@@ -7,7 +7,6 @@ import { useWorkspaceSync } from '../lib/sync'
 import {
   activeWorktreePatch,
   ensureWorkspace,
-  withVSCodeTab,
   withWorktreeFocus,
   withWorktreeTerminal,
   type ActiveProjectRef,
@@ -102,11 +101,6 @@ export function WorkspaceLayout() {
     update((prev) => ({ ...prev, workspaces: withWorktreeFocus(prev.workspaces, ref, worktree) }))
   }
 
-  function openVSCode(project: Project, worktree: string) {
-    const ref = activate(project)
-    update((prev) => ({ ...prev, workspaces: withVSCodeTab(prev.workspaces, ref, worktree) }))
-  }
-
   function projectDeleted(deletedId: number) {
     if (activeProject?.id !== deletedId) return
     setActiveProject(null)
@@ -147,7 +141,6 @@ export function WorkspaceLayout() {
       onOpenProject={openProject}
       onOpenWorktree={openWorktree}
       onSelectWorktree={selectWorktree}
-      onOpenVSCode={openVSCode}
       onSelectTab={selectTab}
       onProjectDeleted={projectDeleted}
     />

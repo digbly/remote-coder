@@ -1,5 +1,4 @@
 from functools import lru_cache
-from pathlib import Path
 from typing import Literal
 
 from pydantic import Field, SecretStr, model_validator
@@ -91,17 +90,6 @@ class Settings(BaseSettings):
     # XDG default (``~/.local/share/opencode``).
     opencode_data_dir: str = ""
 
-    vscode_enabled: bool = True
-    vscode_binary: str = "code-server"
-    vscode_bind_host: str = "127.0.0.1"
-    vscode_port_start: int = 8800
-    vscode_port_end: int = 8900
-    vscode_user_data_root: str = ""
-    vscode_start_timeout_seconds: int = 30
-    vscode_session_ttl_seconds: int = 3600
-    vscode_max_sessions: int = 4
-    vscode_extra_args: str = ""
-
     browser_enabled: bool = True
     browser_binary: str = "agent-browser"
     browser_bind_host: str = "127.0.0.1"
@@ -113,12 +101,6 @@ class Settings(BaseSettings):
     browser_max_sessions: int = 2
     browser_allowed_domains: str = ""
     browser_extra_args: str = ""
-
-    @model_validator(mode="after")
-    def _derive_vscode_user_data_root(self) -> "Settings":
-        if not self.vscode_user_data_root:
-            self.vscode_user_data_root = str(Path(self.remote_coder_data_root) / "vscode" / "cache")
-        return self
 
     @model_validator(mode="after")
     def _reject_insecure_production_defaults(self) -> "Settings":

@@ -10,7 +10,6 @@ This guide explains how to install and run Remote Coder locally.
 
 Install these tools if you need the corresponding integrations:
 
-- [code-server](https://github.com/coder/code-server) for the VS Code panel.
 - [agent-browser](https://github.com/vercel-labs/agent-browser) and Chrome for
   the Browser tab.
 - [GitHub CLI](https://cli.github.com/) to clone private GitHub repositories

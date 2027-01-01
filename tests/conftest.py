@@ -18,7 +18,6 @@ from app.modules.auth.rate_limit import limiter
 from app.modules.auth.security import hash_password
 from app.modules.browser import service as browser_service
 from app.modules.terminal import service as terminal_service
-from app.modules.vscode import service as vscode_service
 
 USERNAME = "alice"
 OTHER_USERNAME = "bob"
@@ -90,7 +89,6 @@ def client(projects_root, db_session_factory) -> TestClient:
     finally:
         chat_turn_manager.reset()
         terminal_service.manager.kill_all()
-        vscode_service.manager.kill_all()
         browser_service.manager.kill_all()
         app.dependency_overrides.clear()
 

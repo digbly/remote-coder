@@ -3,23 +3,6 @@
 If you have not installed or configured the application yet, see the
 [installation guide](installation.md).
 
-## `VSCODE_START_FAILED`
-
-The VS Code server could not start. Confirm that `code-server` is installed
-and available on `PATH`:
-
-```bash
-code-server --version
-```
-
-If the binary is outside `PATH`, set `VSCODE_BINARY` in `.env` to its absolute
-path. Also check that:
-
-- Ports `8800-8900` (or the range configured by `VSCODE_PORT_START` and
-  `VSCODE_PORT_END`) are available.
-- The API user can write to the code-server data directory, which defaults to
-  `~/.remote-coder/vscode/cache`.
-
 ## `BROWSER_START_FAILED` or a blank Browser tab
 
 The Browser tab needs `agent-browser` and Chrome for Testing. Install both as

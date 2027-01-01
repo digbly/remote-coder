@@ -4,7 +4,6 @@ import { useNavigate } from 'react-router-dom'
 import {
   deleteWorktree,
   fetchRunningTerminals,
-  vscodeUrl,
   type Project,
   type User,
   type Worktree,
@@ -26,9 +25,7 @@ import {
   BellIcon,
   BranchIcon,
   CloseIcon,
-  CodeIcon,
   CollapseIcon,
-  ExternalLinkIcon,
   FolderPlusIcon,
   HelpIcon,
   MoreIcon,
@@ -89,14 +86,12 @@ function WorktreeItem({
   active,
   busy,
   onOpen,
-  onOpenVSCode,
   onContextMenu,
 }: {
   worktree: Worktree
   active: boolean
   busy: boolean
   onOpen: () => void
-  onOpenVSCode: () => void
   onContextMenu: (x: number, y: number) => void
 }) {
   const { t } = useTranslation()
@@ -162,15 +157,6 @@ function WorktreeItem({
       </button>
       <button
         type="button"
-        aria-label={t('ide.openInVSCode')}
-        title={t('ide.openInVSCode')}
-        onClick={onOpenVSCode}
-        className="ml-1 shrink-0 rounded p-2 text-[var(--muted)] opacity-100 transition hover:bg-[var(--hover-strong)] hover:text-[var(--fg-strong)] md:p-1 md:opacity-0 md:group-hover:opacity-100 md:focus:opacity-100"
-      >
-        <CodeIcon width={14} height={14} />
-      </button>
-      <button
-        type="button"
         aria-label={t('ide.more')}
         title={t('ide.more')}
         onClick={(event) => {
@@ -194,7 +180,6 @@ function ProjectItem({
   busyWorktrees,
   onOpenProject,
   onSelectWorktree,
-  onOpenVSCode,
   onOpenWorktreeDialog,
   onWorktreeContextMenu,
   onProjectContextMenu,
@@ -207,7 +192,6 @@ function ProjectItem({
   busyWorktrees: Set<string>
   onOpenProject: (project: Project) => void
   onSelectWorktree: (project: Project, worktree: string) => void
-  onOpenVSCode: (project: Project, worktree: string) => void
   onOpenWorktreeDialog: (project: Project) => void
   onWorktreeContextMenu: (worktree: Worktree, x: number, y: number) => void
   onProjectContextMenu: (x: number, y: number) => void
@@ -265,7 +249,6 @@ function ProjectItem({
               active={worktree.name === activeWorktree}
               busy={busyWorktrees.has(worktree.name)}
               onOpen={() => onSelectWorktree(project, worktree.name)}
-              onOpenVSCode={() => onOpenVSCode(project, worktree.name)}
               onContextMenu={(x, y) => onWorktreeContextMenu(worktree, x, y)}
             />
           ))}
@@ -283,7 +266,7 @@ interface ContextMenu {
 }
 
 const MENU_WIDTH = 208
-const MENU_HEIGHT = 140
+const MENU_HEIGHT = 100
 const PROJECT_MENU_HEIGHT = 88
 const MENU_MARGIN = 8
 
@@ -293,7 +276,6 @@ interface SidebarProps {
   onOpenProject: (project: Project) => void
   onOpenWorktree: (project: Project, worktree: string) => void
   onSelectWorktree: (project: Project, worktree: string) => void
-  onOpenVSCode: (project: Project, worktree: string) => void
   onWorktreeDeleted: (projectId: number, worktree: string) => void
   onProjectDeleted: (projectId: number) => void
   onOpenSearch: () => void
@@ -312,7 +294,6 @@ export function Sidebar({
   onOpenProject,
   onOpenWorktree,
   onSelectWorktree,
-  onOpenVSCode,
   onWorktreeDeleted,
   onProjectDeleted,
   onOpenSearch,
@@ -409,10 +390,6 @@ export function Sidebar({
     setWorktreeTarget(null)
     void refreshProjectWorktrees(project.id)
     onOpenWorktree(project, worktree.name)
-  }
-
-  function openVSCodeNewTab(project: Project, worktree: string) {
-    window.open(vscodeUrl(project.id, worktree), '_blank', 'noopener,noreferrer')
   }
 
   function openMenu(project: Project, x: number, y: number, worktree?: Worktree) {
@@ -539,7 +516,6 @@ export function Sidebar({
             }
             onOpenProject={onOpenProject}
             onSelectWorktree={onSelectWorktree}
-            onOpenVSCode={onOpenVSCode}
             onOpenWorktreeDialog={setWorktreeTarget}
             onWorktreeContextMenu={(worktree, x, y) => openMenu(project, x, y, worktree)}
             onProjectContextMenu={(x, y) => openMenu(project, x, y)}
@@ -618,24 +594,6 @@ export function Sidebar({
               >
                 <TerminalIcon width={13} height={13} />
                 {t('ide.openTerminal')}
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => runMenuAction(onOpenVSCode)}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[var(--fg-2)] hover:bg-[var(--active)]"
-              >
-                <CodeIcon width={13} height={13} />
-                {t('ide.openInVSCode')}
-              </button>
-              <button
-                type="button"
-                role="menuitem"
-                onClick={() => runMenuAction(openVSCodeNewTab)}
-                className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[var(--fg-2)] hover:bg-[var(--active)]"
-              >
-                <ExternalLinkIcon width={13} height={13} />
-                {t('ide.openInNewTab')}
               </button>
               {!menu.worktree.is_primary && (
                 <>

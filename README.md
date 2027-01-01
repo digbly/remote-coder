@@ -15,7 +15,7 @@ npm install --prefix web
 ## GitHub Codespaces
 
 Create a Codespace for this repository. The dev container installs the project
-dependencies, Git LFS, and `code-server` automatically. Once setup is complete,
+dependencies and Git LFS automatically. Once setup is complete,
 start the API and web dev servers with:
 
 ```bash
@@ -28,7 +28,7 @@ Open the forwarded Web port to use the app.
 
 The production Docker image is based on Debian Bookworm. It builds the web UI
 and serves it with Nginx, which also proxies API and WebSocket requests to
-Uvicorn. Python 3.12, Git, Git LFS, GitHub CLI, and code-server are included.
+Uvicorn. Python 3.12, Git, Git LFS, and GitHub CLI are included.
 
 ```bash
 docker build -t remote-coder .
@@ -71,8 +71,8 @@ are at `http://localhost:8000/docs`. Because production cookies are Secure,
 sign-in requires HTTPS. For production, put the container behind a
 TLS-terminating reverse proxy and forward HTTPS traffic to port 8000. Keep the
 generated `SECRET_KEY` stable and provide a strong `ADMIN_PASSWORD`. Named
-volumes preserve projects, the SQLite database, logs, and code-server data
-when the container is removed.
+volumes preserve projects, the SQLite database, and logs when the container is
+removed.
 
 ## Run
 

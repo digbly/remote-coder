@@ -1,7 +1,7 @@
 import type { AgentDefinition } from './agents'
 import { loadLayout, normalizeLayout, type LayoutState } from './layoutStore'
 
-export type TabKind = 'terminal' | 'editor' | 'vscode' | 'chat' | 'diff' | 'browser'
+export type TabKind = 'terminal' | 'editor' | 'chat' | 'diff' | 'browser'
 
 export interface WorkspaceTab {
   id: string
@@ -87,7 +87,6 @@ function isTab(value: unknown): value is WorkspaceTab {
     typeof value.title === 'string' &&
     (value.kind === 'terminal' ||
       value.kind === 'editor' ||
-      value.kind === 'vscode' ||
       value.kind === 'chat' ||
       value.kind === 'browser' ||
       value.kind === 'diff') &&
@@ -601,36 +600,6 @@ export function withWorktreeTerminal(
   const focused = withWorktreeFocus(workspaces, project, worktree)
   if (focused !== workspaces) return focused
   return withNewTerminal(workspaces, project, { worktree })
-}
-
-export function withVSCodeTab(
-  workspaces: Record<number, ProjectWorkspace>,
-  project: ActiveProjectRef,
-  worktree: string,
-): Record<number, ProjectWorkspace> {
-  const tabs = workspaces[project.id]?.tabs ?? []
-  const existing = tabs.find((tab) => tab.kind === 'vscode' && tab.worktree === worktree)
-  if (existing) {
-    return {
-      ...workspaces,
-      [project.id]: { tabs, activeId: existing.id, activeWorktree: worktree },
-    }
-  }
-
-  const label = `VS Code: ${worktree}`
-  const count = countByLabel(tabs, label)
-  const id = newTerminalId()
-  const tab: WorkspaceTab = {
-    id,
-    title: count === 0 ? label : `${label} (${count + 1})`,
-    kind: 'vscode',
-    projectId: project.id,
-    worktree,
-  }
-  return {
-    ...workspaces,
-    [project.id]: { tabs: [...tabs, tab], activeId: id, activeWorktree: worktree },
-  }
 }
 
 export function withBrowserTab(

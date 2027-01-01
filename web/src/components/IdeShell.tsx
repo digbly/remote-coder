@@ -37,7 +37,6 @@ import { GitDiffView } from './ide/GitDiffView'
 import { TopTabs } from './ide/TopTabs'
 import { CommandsDialog } from './ide/CommandsDialog'
 import { TabSearchModal } from './ide/TabSearchModal'
-import { VSCodePanel } from './ide/VSCodePanel'
 import { ResizeHandle } from './ide/ResizeHandle'
 import { PanelLeftIcon, PanelRightIcon } from './ide/icons'
 import { useIsMobile } from '../lib/useMediaQuery'
@@ -85,7 +84,6 @@ interface IdeShellProps {
   onOpenProject: (project: Project) => void
   onOpenWorktree: (project: Project, worktree: string) => void
   onSelectWorktree: (project: Project, worktree: string) => void
-  onOpenVSCode: (project: Project, worktree: string) => void
   onSelectTab: (tab: WorkspaceTab) => void
   onProjectDeleted: (projectId: number) => void
 }
@@ -100,7 +98,6 @@ export function IdeShell({
   onOpenProject,
   onOpenWorktree,
   onSelectWorktree,
-  onOpenVSCode,
   onSelectTab,
   onProjectDeleted,
 }: IdeShellProps) {
@@ -426,8 +423,6 @@ export function IdeShell({
                 worktree={tab.worktree}
                 active={active}
               />
-            ) : tab.kind === 'vscode' && tab.worktree ? (
-              <VSCodePanel projectId={projectId} worktree={tab.worktree} title={tab.title} />
             ) : tab.kind === 'browser' ? (
               <BrowserTab projectId={projectId} sessionId={tab.id} />
             ) : (
@@ -467,7 +462,6 @@ export function IdeShell({
           onOpenProject={onOpenProject}
           onOpenWorktree={onOpenWorktree}
           onSelectWorktree={onSelectWorktree}
-          onOpenVSCode={onOpenVSCode}
           onWorktreeDeleted={closeWorktreeTabs}
           onProjectDeleted={handleProjectDeleted}
           activeProjectId={activeProjectId}
@@ -493,7 +487,6 @@ export function IdeShell({
                 onOpenProject={onOpenProject}
                 onOpenWorktree={onOpenWorktree}
                 onSelectWorktree={onSelectWorktree}
-                onOpenVSCode={onOpenVSCode}
                 onWorktreeDeleted={closeWorktreeTabs}
                 onProjectDeleted={handleProjectDeleted}
                 onOpenSearch={() => setSearchOpen(true)}

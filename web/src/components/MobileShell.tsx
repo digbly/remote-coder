@@ -52,7 +52,6 @@ interface MobileShellProps {
   onOpenProject: (project: Project) => void
   onOpenWorktree: (project: Project, worktree: string) => void
   onSelectWorktree: (project: Project, worktree: string) => void
-  onOpenVSCode: (project: Project, worktree: string) => void
   onWorktreeDeleted: (projectId: number, worktree: string) => void
   onProjectDeleted: (projectId: number) => void
   activeProjectId: number | null
@@ -84,7 +83,6 @@ export function MobileShell({
   onOpenProject,
   onOpenWorktree,
   onSelectWorktree,
-  onOpenVSCode,
   onWorktreeDeleted,
   onProjectDeleted,
   activeProjectId,
@@ -135,11 +133,6 @@ export function MobileShell({
   function selectWorktree(project: Project, worktree: string) {
     setDrawerOpen(false)
     onSelectWorktree(project, worktree)
-  }
-
-  function openVSCode(project: Project, worktree: string) {
-    setDrawerOpen(false)
-    onOpenVSCode(project, worktree)
   }
 
   return (
@@ -251,7 +244,6 @@ export function MobileShell({
               onOpenProject={openProject}
               onOpenWorktree={openWorktree}
               onSelectWorktree={selectWorktree}
-              onOpenVSCode={openVSCode}
               onWorktreeDeleted={onWorktreeDeleted}
               onProjectDeleted={onProjectDeleted}
               onOpenSearch={() => {
